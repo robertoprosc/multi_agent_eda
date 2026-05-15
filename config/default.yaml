@@ -1,0 +1,47 @@
+provider:
+  name: "ollama"          # ollama | openai | gemini
+  model: "mistral"
+  temperature: 0.1
+  request_timeout: 120
+  ollama_base_url: "http://localhost:11434"
+  api_key_env: ""         # Optional override. openai -> OPENAI_API_KEY, gemini -> GOOGLE_API_KEY by default.
+
+guardrails:
+  max_rows: 200000
+  max_columns: 300
+  max_prompt_chars: 50000
+  max_output_files: 200
+  execution_timeout_seconds: 90
+  allow_fallback_on_failure: true
+  blocked_call_tokens:
+    - "eval"
+    - "exec"
+    - "__import__"
+    - "compile"
+    - "open"
+    - "input"
+    - "system"
+    - "popen"
+    - "remove"
+    - "unlink"
+    - "rmdir"
+  blocked_module_tokens:
+    - "os"
+    - "sys"
+    - "subprocess"
+    - "pathlib"
+    - "shutil"
+    - "socket"
+    - "requests"
+    - "httpx"
+    - "pickle"
+    - "importlib"
+  allowed_import_roots:
+    - "pandas"
+    - "numpy"
+    - "matplotlib"
+    - "seaborn"
+
+prompts:
+  coder_system_role: "You are a senior data scientist and Python engineer."
+  analyst_system_role: "You are a senior data scientist."
